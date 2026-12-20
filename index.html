@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Pratap Majge — Software Engineer</title>
+  <script>
+    try {
+      const saved = localStorage.getItem('profile-theme');
+      document.documentElement.dataset.theme = saved === 'dark' || saved === 'light'
+        ? saved : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    } catch (_) { /* Use the default theme if storage is unavailable. */ }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #edf1fa;
+      --glow-a: #d9e1ff;
+      --glow-b: #e5dafa;
+      --surface: #ffffff;
+      --text: #17213a;
+      --muted: #52617b;
+      --line: #e1e6f1;
+      --chip: #f0f3ff;
+      --chip-text: #394e9a;
+      --accent: #4558c9;
+      --button-text: #ffffff;
+      --shadow: 0 32px 80px rgba(43, 57, 111, .15), 0 5px 18px rgba(43, 57, 111, .06);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0c1020;
+      --glow-a: #202c56;
+      --glow-b: #302147;
+      --surface: #171d30;
+      --text: #f0f3ff;
+      --muted: #b0bdd6;
+      --line: #303a55;
+      --chip: #252f50;
+      --chip-text: #c5d1ff;
+      --accent: #a7b5ff;
+      --button-text: #18234f;
+      --shadow: 0 32px 80px rgba(0, 0, 0, .38), 0 5px 18px rgba(0, 0, 0, .2);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 48px 24px;
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(ellipse at 12% 12%, var(--glow-a), transparent 52%),
+        radial-gradient(ellipse at 90% 88%, var(--glow-b), transparent 48%),
+        var(--bg);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(var(--muted) .7px, transparent .7px);
+      background-size: 24px 24px;
+      opacity: .10;
+      mask-image: linear-gradient(to bottom, #000, transparent 85%);
+    }
+    main { position: relative; width: min(100%, 820px); }
+    .profile {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      animation: appear .6s ease both;
+    }
+    .cover {
+      position: relative;
+      height: 190px;
+      overflow: hidden;
+      background: linear-gradient(115deg, #202f70, #465ac0 52%, #8259ac);
+    }
+    [data-theme="dark"] .cover {
+      background: linear-gradient(115deg, #19254d, #343d89 52%, #643d83);
+    }
+    .cover-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .cover-label {
+      position: absolute;
+      top: 24px;
+      left: 32px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .cover-label::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #c3ceff;
+      box-shadow: 0 0 12px #c3ceff;
+    }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .theme-toggle {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.4);
+      border-radius: 50%;
+      color: #fff;
+      background: rgba(18,25,66,.35);
+      transition: background .2s, transform .2s;
+    }
+    .theme-toggle:hover { background: rgba(18,25,66,.6); transform: rotate(8deg); }
+    .theme-toggle:focus-visible { outline-color: white; }
+    svg.icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    [hidden] { display: none !important; }
+    .content { position: relative; padding: 0 36px 26px; }
+    .identity { display: flex; align-items: flex-end; gap: 26px; }
+    .avatar {
+      flex: 0 0 auto;
+      width: 148px;
+      height: 148px;
+      margin-top: -70px;
+      padding: 5px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: 0 8px 24px rgba(20, 30, 70, .20);
+      overflow: hidden;
+    }
+    .avatar img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.065);
+    }
+    .identity header { padding: 0 0 3px; min-width: 0; }
+    .eyebrow {
+      margin: 0 0 5px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.1;
+      font-weight: 750;
+      letter-spacing: -.055em;
+    }
+    .role { margin: 5px 0 0; color: var(--muted); font-size: 19px; line-height: 1.45; }
+    .skills { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+    h2 { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: .10em; text-transform: uppercase; color: var(--muted); }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .skill-list li {
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--chip-text);
+      font-size: 14px;
+      font-weight: 650;
+      transition: transform .2s;
+    }
+    .skill-list li:hover { transform: translateY(-2px); }
+    .actions { margin-top: 28px; }
+    .copy-button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 13px;
+      background: var(--accent);
+      color: var(--button-text);
+      font-weight: 650;
+      box-shadow: 0 5px 14px rgba(70, 85, 180, .18);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .copy-button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(70, 85, 180, .28); }
+    .copy-button:active { transform: translateY(0); }
+    .status { min-height: 21px; margin: 9px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 600px) {
+      body { padding: 24px 16px; }
+      .profile { border-radius: 23px; }
+      .cover { height: 148px; }
+      .cover-label { top: 22px; left: 20px; font-size: 10px; }
+      .theme-toggle { top: 12px; right: 12px; }
+      .content { padding: 0 22px 18px; }
+      .identity { display: block; }
+      .avatar { width: 112px; height: 112px; margin-top: -48px; }
+      .identity header { padding: 16px 0 0; }
+      .role { font-size: 17px; }
+      .skills { margin-top: 22px; padding-top: 20px; }
+      .actions { margin-top: 22px; }
+      .copy-button { width: 100%; }
+      .status { text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="profile" aria-labelledby="profile-name">
+      <div class="cover">
+        <svg class="cover-art" viewBox="0 0 820 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M24 0H0V24" fill="none" stroke="#fff" stroke-opacity=".09"/>
+            </pattern>
+          </defs>
+          <rect width="820" height="190" fill="url(#grid)"/>
+          <g fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1">
+            <path d="M270 230 Q430 -35 635 50 T900 -35"/>
+            <path d="M284 240 Q438 -25 642 60 T908 -25"/>
+            <path d="M298 250 Q446 -15 649 70 T916 -15"/>
+            <path d="M312 260 Q454 -5 656 80 T924 -5"/>
+            <path d="M326 270 Q462 5 663 90 T932 5"/>
+            <path d="M340 280 Q470 15 670 100 T940 15"/>
+            <path d="M354 290 Q478 25 677 110 T948 25"/>
+            <path d="M368 300 Q486 35 684 120 T956 35"/>
+          </g>
+        </svg>
+        <div class="cover-label">Developer portfolio</div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="icon" id="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.2A9 9 0 0 1 9.8 3.2a9 9 0 1 0 11 11z"/></svg>
+          <svg class="icon" id="sun" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        </button>
+      </div>
+      <div class="content">
+        <div class="identity">
+          <div class="avatar"><img src="pic.png" alt="Portrait of Pratap Majge" width="148" height="148"></div>
+          <header>
+            <p class="eyebrow">Personal profile</p>
+            <h1 id="profile-name">Pratap Majge</h1>
+            <p class="role">Software Engineer</p>
+          </header>
+        </div>
+        <section class="skills" aria-labelledby="skills-title">
+          <h2 id="skills-title">Technical skills</h2>
+          <ul class="skill-list"><li>JavaScript</li><li>React.js</li><li>Java</li></ul>
+        </section>
+        <div class="actions">
+          <button class="copy-button" id="copy-button" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>
+            Copy profile summary
+          </button>
+          <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </article>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const themeButton = document.getElementById('theme-toggle');
+    const moon = document.getElementById('moon');
+    const sun = document.getElementById('sun');
+
+    function updateThemeButton() {
+      const dark = root.dataset.theme === 'dark';
+      const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      themeButton.setAttribute('aria-label', label);
+      themeButton.title = label;
+      moon.toggleAttribute('hidden', dark);
+      sun.toggleAttribute('hidden', !dark);
+    }
+
+    themeButton.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('profile-theme', root.dataset.theme); } catch (_) { /* Theme still works for this visit. */ }
+      updateThemeButton();
+    });
+    updateThemeButton();
+
+    const copyButton = document.getElementById('copy-button');
+    const status = document.getElementById('copy-status');
+    let statusTimer;
+
+    function copyWithSelection(text) {
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.cssText = 'position:fixed;left:-9999px;top:0';
+      document.body.appendChild(field);
+      field.select();
+      try {
+        if (!document.execCommand('copy')) throw new Error('Copy unavailable');
+      } finally {
+        field.remove();
+        copyButton.focus();
+      }
+    }
+
+    copyButton.addEventListener('click', async () => {
+      const name = document.getElementById('profile-name').textContent;
+      const role = document.querySelector('.role').textContent;
+      const skills = Array.from(document.querySelectorAll('.skill-list li'), item => item.textContent).join(', ');
+      const summary = `${name}\n${role}\nTechnical skills: ${skills}`;
+      clearTimeout(statusTimer);
+      try {
+        if (!navigator.clipboard || !window.isSecureContext) throw new Error('Use fallback');
+        await navigator.clipboard.writeText(summary);
+        status.textContent = 'Profile summary copied!';
+      } catch (_) {
+        try {
+          copyWithSelection(summary);
+          status.textContent = 'Profile summary copied!';
+        } catch (_) {
+          status.textContent = 'Could not copy. Please select and copy the profile details.';
+        }
+      }
+      statusTimer = setTimeout(() => { status.textContent = ''; }, 4500);
+    });
+  </script>
+</body>
+</html>
